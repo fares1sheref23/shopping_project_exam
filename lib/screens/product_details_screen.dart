@@ -14,9 +14,11 @@ class ProductDetailsScreen extends StatelessWidget {
 
     final provider = context.read<ShopProvider>();
 
-    double price = double.parse(product.price);
+    double price = (product.price);
+    // delete double.parse becouse i dont needed yet i already convert price from string to double
 
     // bug 10
+
     double finalPrice = price * 0.14;
 
     return Scaffold(

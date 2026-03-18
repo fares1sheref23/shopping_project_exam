@@ -1,7 +1,8 @@
 class Product {
   final String id;
   final String title;
-  final String price; //bug 14 
+  final double price; //bug 14 
+  // convert price datatype from string to double becouse this right datatype
   final String imageUrl;
   final String description;
 

@@ -20,7 +20,8 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Center(
               // BUG 8
-              child: Text(provider.total.toString()),
+              child: Text(provider.total.toStringAsFixed(2)),
+        //add .toStringAsFixed(2) to make sure the formate of total in appbar display two decimal with currency
             ),
           )
         ],
@@ -44,7 +45,13 @@ class HomeScreen extends StatelessWidget {
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
             // BUG 9
-            onTap: () {},
+            onTap: () {
+     // Add Navigator.push func to make sure user when click on product card navigate to ProductDetailsScreen
+               Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) =>  ProductDetailsScreen(product:p)),
+      );
+            },
           );
         },
       ),

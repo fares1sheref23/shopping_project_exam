@@ -3,20 +3,21 @@ import '../models/product.dart';
 
 class ShopProvider with ChangeNotifier {
   // bug 11
-  static const double vatRate = 14;
+  static const double vatRate = 0.14;
+// covert from 14 to 0.14 that real vat-rate 14%
 
   List<Product> products = [
     const Product(
       id: 'p1',
       title: 'كاميرا احترافية',
-      price: '23000',
+      price: 23000,
       imageUrl: 'https://picsum.photos/seed/p1/400/300',
       description: 'كاميرا بدقة عالية مناسبة للتصوير.',
     ),
     const Product(
       id: 'p2',
       title: 'لابتوب 14 بوصة',
-      price: '44500',
+      price: 44500,
       imageUrl: 'https://picsum.photos/seed/p2/400/300',
       description: 'لابتوب أداء قوي.',
     ),
@@ -34,8 +35,11 @@ class ShopProvider with ChangeNotifier {
       cart.add(product);
     }
     // bug 12
-
+   
     recalculateTotal();
+    
+     notifyListeners();
+      // add notifyListeners();  to make sure that update UI after add to cart in home appbar
   }
 
   void removeFromCart(Product product) {
@@ -47,14 +51,16 @@ class ShopProvider with ChangeNotifier {
   }
 
   double calculateFinalPrice(Product product) {
-    double price = double.parse(product.price);
-  // bug 13 check calculation order
-    price += price * 0.14; 
+    double price = (product.price); 
+    // delete double.parse becouse i dont needed yet i already convert price from string to double
 
+
+
+  // bug 13 check calculation order
     if (price > 10000) {
       price -= price * 0.10;
     }
-
+     price += price * vatRate; // calculate the vat rate after discount
     return price; 
   }
 

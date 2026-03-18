@@ -20,21 +20,25 @@ class _LoginScreenState extends State<LoginScreen> {
     // bug 1
     email.dispose();
     super.dispose();
+    pass.dispose(); 
+    // to make sure not stored in momry after close app
   }
 
   void _login() {
-
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+    
 
     if (_formkey.currentState!.validate()) {
-
-      //  BUG 3 
-      Navigator.push(
+      //  BUG 3
+      Navigator.pushReplacement(
+        // exhange push with pushReplacement to make sure the not apeare the arrow back to login in home 
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+     // BUG 2 –
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+      // exhange massege place to in if condition to make sure massege after valid login
     }
   }
 
@@ -55,7 +59,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               children: [
-
                 const SizedBox(height: 30),
 
                 // Email
@@ -63,9 +66,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    // BUG 4
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
+                    }
+                    if (!value.contains("@gmail.com")) {
+                      // add condition make sure that email has @ to check if email in right format
+                      return 'invalid email may be has @gmail.com';
                     }
                     return null;
                   },
@@ -82,9 +89,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                    // BUG 5
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid password';
+                    }
+                    if (value.length < 6) {
+                      // add condition to make sure that password has at least 6 characters to make it more secure
+                      return 'invalid password must be at least 6 characters';
                     }
                     return null;
                   },
